@@ -12,7 +12,7 @@ Matches only when both patterns match, e.g. `(startsWith("poo") and (endsWith("l
 
 Matches only when at least one of the patterns matches, e.g. `(startsWith("poo") or (endsWith("x")).test("pool")` matches.
 
-## &lt;pattern&gt; or &lt;pattern&gt;
+## &lt;pattern&gt; xor &lt;pattern&gt;
 
 Matches only when exactly one of the patterns matches, e.g. `(startsWith("poo") xor (endsWith("l")).test("pool")` doesn't match.
 
