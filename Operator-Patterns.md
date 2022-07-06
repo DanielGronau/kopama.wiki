@@ -1,8 +1,8 @@
 These patterns can be used to combine existing ones. Most of them can be written in infix notation
 
-## !&lt;pattern&gt; (not)
+## !&lt;pattern&gt; 
 
-Inverts the given pattern, e.g. `!eg(23).test(42)` matches because `eg(23).test(42)` doesn't.
+The "not" operator inverts the given pattern, e.g. `!eg(23).test(42)` matches because `eg(23).test(42)` doesn't.
 
 ## &lt;pattern&gt; and &lt;pattern&gt;
 
