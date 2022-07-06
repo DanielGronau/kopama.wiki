@@ -1,6 +1,4 @@
-# General Patterns
-
-Here we talk about patterns that are applicable for all kind of objects.
+Here are some patterns that are applicable for all kind of objects.
 
 ## any
 
