@@ -8,10 +8,10 @@ With kopama you can use pattern matching in `when` expressions, like this:
 val p = Person("Alice", "Cooper", 74)
 
 when (match(p)) {
-    "Company"("Acme") -> println("Acme Inc.!")
-    "Company"(any) -> println("Some other company...")
-    "Person"(eq("Al") or eq("Weird Al"), "Yankovic", any) -> println("Weird Al!")
-    "Person"("Alice", "Cooper", any) -> println("Alice Cooper!")
+    Company::class("Acme") -> println("Acme Inc.!")
+    Company::class(any) -> println("Some other company...")
+    Person::class(eq("Al") or eq("Weird Al"), "Yankovic", any) -> println("Weird Al!")
+    Person::class("Alice", "Cooper", any) -> println("Alice Cooper!")
     else -> println("I don't know...")
 }
 ```

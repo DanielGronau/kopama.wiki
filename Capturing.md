@@ -6,8 +6,8 @@ you can access the captured input on the right side of the when-case:
 val p = Person("Alice", "Cooper", 74)
 val ageCapture = capture<Int>()
 val age = when (match(p)) {
-    "Person"("Mick", "Jagger", ageCapture) -> ageCapture.value
-    "Person"("Alice", "Cooper", ageCapture) -> ageCapture.value
+    Person::class("Mick", "Jagger", ageCapture) -> ageCapture.value
+    Person::class("Alice", "Cooper", ageCapture) -> ageCapture.value
     else -> 0
 }
 ```
@@ -30,9 +30,9 @@ One area where capture patterns can be helpful are nested when-expressions:
 val painting = Painting("The Scream", 1893, Person("Edvard", "Munch", 30))
 val painterCapture = capture<Person>()
 when(match(painting)) {
-    "Painting"(any, ge(1850), painterCapture) -> 
+    Painting::class(any, ge(1850), painterCapture) -> 
         when(match(painterCapture.value)) {
-           "Person"("Edvard", "Munch", any) -> ...
+           Person::class("Edvard", "Munch", any) -> ...
            ...
         }
 }
