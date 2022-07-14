@@ -1,0 +1,110 @@
+Destructuring patterns can be used to apply patterns not on the 
+given object, but on its parts.
+
+## Destructuring Pattern
+
+If you want destructure a data class, a class having `componentN` methods,
+or a collection, you can do the following:
+
+```kotlin
+data class Person(val firstName: String, val lastName: String, val age: Int)
+
+Person::class("Alice", startsWith("Co"), gt(70))
+    .test(Person("Alice", "Cooper", 78))
+```
+First, you have to specify the class you expect. This can be a
+superclass, too. Then, you give patterns for every `componentN`
+method of the expected class. These methods are automatically
+generated for `data` classes, and some Kotlin library classes
+have them too. Of course, you can add them to your classes as
+well to make matching easier.
+
+Note that you don't have to write `eq("Alice")` in the example 
+above, because non-pattern arguments will be converted to 
+`eq()` patterns.
+
+Destructuring can be done with collections as well, matching
+the first few elements:
+
+```kotlin
+List::class(lt(5), 7, gt(3)).test(listOf(1, 7, 15, 9))
+```
+If you have __more___ pattern arguments as the class has 
+`componentN` methods (or elements in case of collections),
+the whole pattern will fail. However, if you have __less__ patterns,
+only these will be matched. E.g. this is true, even though `Person`
+has 3 components:
+
+```kotlin
+Person::class("Alice", startsWith("Co"))
+    .test(Person("Alice", "Cooper", 78))
+```
+
+## split(&lt;patterns&gt;)
+
+The split pattern works exactly the same as the destructuring 
+pattern, except that there is no test whether the object is of a 
+certain class:
+
+```kotlin
+data class Person(val firstName: String, val lastName: String, val age: Int)
+
+split("Alice", startsWith("Co"), gt(70))
+    .test(Person("Alice", "Cooper", 78))
+```
+
+## Indexed Access: &lt;pattern&gt;[arg]
+
+There are several possible argument types you can use:
+
+### Int as Element Index
+
+For classes with `componentN` methods or collections, you can
+use the "index" of the part you want to access. Note that
+collections are 0-based while data classes etc. are 1-based.
+The following example checks if the last name of a person
+contains `"oo"`:
+
+```kotlin
+data class Person(val firstName: String, val lastName: String, val age: Int)
+
+contains("oo")[2].test(Person("Alice", "Cooper", 78))
+```
+This pattern checks if the second element of a list is equal to 4:
+
+```kotlin
+eq(4)[1].test(listOf(1, 4, 9, 16))
+```
+### String as Property or Method Name
+
+The name of a property or argument-less method can be also
+given as string:
+
+```kotlin
+gt(70)["age"].test(Person("Alice", "Cooper", 78))
+```
+
+Nesting is possible, denoted by a `.`:
+
+```kotlin
+lt(10)["firstName.length"].test(Person("Alice", "Cooper", 78))
+```
+At the moment, extension properties and extension methods are
+__not__ supported.
+
+### Key Type for Maps
+
+If you match against a `Map`, the argument can be of the key type,
+in order to test the pattern against the value stored under this key:
+
+```kotlin
+gt(150)["price"].test(mapOf("productId" to 1454, "price" to 174)) 
+```
+
+Here, the value for the key "size" will be tested against the
+given pattern. Of course, the match fails when the key doesn't
+exist in the map.
+
+
+
+
