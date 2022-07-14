@@ -75,10 +75,31 @@ This pattern checks if the second element of a list is equal to 4:
 ```kotlin
 eq(4)[1].test(listOf(1, 4, 9, 16))
 ```
+
+### KProperty for Property or KFunction for Method
+
+The `KProperty` of a property or `KFunction`of an argument-less 
+method can be used as key:
+
+```kotlin
+gt(70)[Person::age].test(Person("Alice", "Cooper", 78))
+
+startsWith("Person")[Person::toString].test(Person("Alice", "Cooper", 78))
+```
+
+Nesting can be done by using multiple accessors, but 
+__in reverse order__:
+
+```kotlin
+lt(10)[String::length][Person::firstName].test(Person("Alice", "Cooper", 78))
+```
+At the moment, extension properties and extension methods are
+__not__ supported.
+
 ### String as Property or Method Name
 
 The name of a property or argument-less method can be also
-given as string:
+given as string (although the typed version above should be preferred):
 
 ```kotlin
 gt(70)["age"].test(Person("Alice", "Cooper", 78))
@@ -101,8 +122,8 @@ in order to test the pattern against the value stored under this key:
 gt(150)["price"].test(mapOf("productId" to 1454, "price" to 174)) 
 ```
 
-Here, the value for the key "size" will be tested against the
-given pattern. Of course, the match fails when the key doesn't
+Here, the value for the key "price" will be tested against the
+given pattern. Of course, the match fails if the key doesn't
 exist in the map.
 
 
