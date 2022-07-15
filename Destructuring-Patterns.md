@@ -29,7 +29,7 @@ the first few elements:
 ```kotlin
 List::class(lt(5), 7, gt(3)).test(listOf(1, 7, 15, 9))
 ```
-If you have __more___ pattern arguments as the class has 
+If you have __more__ pattern arguments as the class has 
 `componentN` methods (or elements in case of collections),
 the whole pattern will fail. However, if you have __less__ patterns,
 only these will be matched. E.g. this is true, even though `Person`
@@ -126,6 +126,28 @@ Here, the value for the key "price" will be tested against the
 given pattern. Of course, the match fails if the key doesn't
 exist in the map.
 
+## &lt;pattern&gt; on &lt;lambda&gt;
 
+Sometimes, the possibilities above are not sufficient to match a pattern,
+because you would need a different way to destructure an object, or even to perform some
+kind of calculation. For this, the `on` operator can be used.
+
+```kotlin
+val person = Person("Alice", "Cooper", 74)
+when(match(person)) {
+    eq(5) on { person: Person -> person.firstName.length } -> ...
+    gt(5).on<Person>{ it.firstName.length } -> ...
+    ...
+} 
+```
+
+The argument type of the lambda cannot be inferred, so you have to specify it
+either at the argument, or as the generic type of `on` (in that case you can't 
+use infix notation). 
+
+Using this operator should be considered to be the last resort, not only 
+because of the awkward syntax but also because using a lambda may easily 
+introduce hard to detect errors. As an alternative, consider to use custom
+patterns instead.
 
 
