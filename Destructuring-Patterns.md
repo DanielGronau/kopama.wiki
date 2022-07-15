@@ -137,6 +137,7 @@ val person = Person("Alice", "Cooper", 74)
 when(match(person)) {
     eq(5) on { person: Person -> person.firstName.length } -> ...
     gt(5).on<Person>{ it.firstName.length } -> ...
+    eq("Alice") on Person::firstName -> ... 
     ...
 } 
 ```
@@ -144,6 +145,9 @@ when(match(person)) {
 The argument type of the lambda cannot be inferred, so you have to specify it
 either at the argument, or as the generic type of `on` (in that case you can't 
 use infix notation). 
+
+The third case is similar to using `eq("Alice")[Person::firstName]`, however 
+it works also for extension functions etc.
 
 Using this operator should be considered to be the last resort, not only 
 because of the awkward syntax but also because using a lambda may easily 
