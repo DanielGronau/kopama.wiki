@@ -36,3 +36,7 @@ Checks if none of the elements matches the given pattern, e.g.
 `none(gt(5)).test(setOf(-7,-9,1,4))` is true. Note that the patterns
 is true when checked against empty collections.
 
+## Map patterns: allKeys(&lt;pattern&gt;), existsKey(&lt;pattern&gt;), noKey(&lt;pattern&gt;), allValues(&lt;pattern&gt;), existsValue(&lt;pattern&gt;), noValue(&lt;pattern&gt;)
+These patterns work like the three patterns above, applied to the keys or
+ values of a Map. E.g. `existsKey(gt(5)).test(mapOf(6 to "x", 3 to "y"))` 
+is true.
